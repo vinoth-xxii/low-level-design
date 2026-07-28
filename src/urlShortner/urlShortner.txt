@@ -1,0 +1,72 @@
+
+/* Story
+User will be creating shorten url and will be sharing it to others
+And other will have can access the original using url shortner.
+*/
+
+/* Questions
+1. Does user have to login to shorten the urL?
+2. Do we need to keep track of the url the user shortned?
+3. Does the shorten url need to have some expiry date?
+4. What if the user requests the url shortner again for the same link?
+5. What if the other users requesting the url shortner for the same link?
+ */
+
+/* Entities
+1. User class
+2. Url Shortner class
+*/
+
+/* class structure
+class User: The person who is ceating the url/ exter person doesn't need to have
+            the class
+    - userId;
+    - user name;
+    - password;
+    // - List<URL> shortnedUrl; //thought of storing it on Set, but went list
+
+
+    + getUserName()
+    + setUserName()
+    + getPassword()
+    + setPassword()
+    // + getShortnedUrl()
+    + addshornedUrl()
+
+
+class URL: //anyone can initialise the class and get the link
+    - shortUrl
+    - originalurl
+    - expiary
+    - urlid
+    - userId
+    - creation date
+
+    //initially had thought how to manay expiary and update/notify the system
+    then i thought why should i even need to info the system. We could just 
+    verify and give the response.
+
+    //I forget one thing, what if someone is trying to access the expired link?
+    //Leve above, If foreign user is hitting the shorturl, how will the system handle it?
+    //should it be centrallised system? I didn't think in this end
+
+    + getExpiary()
+    + setExpiary()
+    + getShortUrl()
+    + getOriginalUrl()
+
+
+class urlShortner: //this is the system right?
+    Map<URL> urlSet;
+
+    + compressUrl();
+    + findOriginalUrl();
+    + deleteURL();
+    + deleteUser();
+    - getExistingRecord(); //i will be using the record stored in the user class
+    //does making the above make it singleton pattern?
+
+// Now how do i manage the state of the expiry?
+ */
+
+

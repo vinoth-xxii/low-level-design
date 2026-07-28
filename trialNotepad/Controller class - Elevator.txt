@@ -1,0 +1,95 @@
+public class Controller {
+    List<Lift> listList = new ArrayList<Lift>;
+//    Lift desiredLift = listList[0];
+    Lift desiredLift = null;
+
+    public boolean notCrosses(Lift lift){
+        if(lift.direction.isEqual("up")){
+            return lift.current_floor <= requester_floor;
+        }
+        else{
+            return lift.current_floor >= requester_floor;
+        }
+    }
+
+    public boolen isClose(Lift lift, int requester_floor){
+        int desiredLift_gap = Math.abs(desiredList.current_floor - requester_floor);
+        int lift_gap = Math.abs(lift.current_floor - requester_floor);
+        if(lift_gap < desiredLift_gap){
+            return true;
+        }
+        return false;
+    }
+
+    public void assignLift(String request_direction, int requester_floor){
+        for(Lift lift : liftList){
+            if(desiredLift == null) desiredLift = lift;
+
+            else if(lift.direction == request_direction && notCrossed(lift)){
+                if(desiredLift != null && isCloser(lift, requester_floor)){
+                    desiredLift = lift;
+                }
+            }
+            //if none of the lift is moving toward it, check for one stationary lift
+            else if(lift.direction.isEqual("stale") && isCloser(lift, requester_floor)){
+                desiredLift = left;
+            }
+            else{}
+        }
+
+        desiredLift.addStop(requester_floor);
+    }
+
+
+}
+
+
+----------------------------------------------------------------------------------
+
+//let me remove everything and use smarter way to deside the lift instead of using chan loop
+/*
+	say we create an array/some dsa to store lift based on it's state, up, down, state
+	somehow score them based on the distance from the desited lift
+	sort them based on the score and chose the closest lift
+*/
+
+
+-------------------------------------------------------------------------------
+
+public abstract class Controller{
+    /*somehow we need to choses a lift, which is most usitable for the requested floor
+    which is selecting the one closer to the requested floor*/
+
+    List<Lift> lifts = new ArrayList<>();
+    Lift desiredLift = null;
+
+    /*i can search for absolute distance and if the directions matches we could simple assign
+    it to the floor*/
+
+    for(Lift lift : lifts){
+        //using direction only to check the distance calculation
+        if(lift.direction.isEqual("UP") && lift.current_floor < requested_floor){
+            
+        }
+        if(lift.direction.isEqual("UP") && lift.current_floor > requested_floor){
+            //ignore
+        }
+    }
+}
+
+
+-------------------------------------------------------------------------------
+
+1. The user from 5th floor is requesting to go up
+2. The user from 2nd floor is requesting to go up
+3. The user from 9th floor is requesting to go up
+4. The user from 0th floor is requesting to go up
+
+5. The user from 5th floor is requesting to go down
+6. The user from 2nd floor is requesting to go down
+7. The user from 9th floor is requesting to go down
+8. The user from 0th floor is requesting to go down
+
+-------------------------------------------------------------------------------
+
+

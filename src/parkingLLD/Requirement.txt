@@ -1,0 +1,21 @@
+We have design parking system for multi storied bulding.
+
+Questions:
+1. So we need to store user deatails, so can we need to contact it will be useful
+2. And, i am planning to show a dash borad, so the employee can
+    know how many slots are available in the building for each type of vehicle
+    That will ensure the incoming queue with guarentee
+3. Each floor can have parking dedicated to individual type or multiple type vehicle
+4. Each vehicle will have different rates.
+5. Should there be implementation where to keep track of vehicles that
+    are left for more than certain time/days?
+
+6. One question which i havn't figured out yet on how user data and vehicle
+    data is in handshake.
+    Ok, i get some idea, we will be using the user info, upon typing the
+    customers phone number, we could simply match or compare.
+    The employee can either update or create new user in the form
+7. Another question is does each floor needs to me objectified?
+   if so, we can manage count in each floor, that would be easy
+   if not, then how can manage the count in each floor so we allocate vehicle in
+   specific floor?
