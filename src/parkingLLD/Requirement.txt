@@ -9,7 +9,7 @@ Questions:
 4. Each vehicle will have different rates.
 5. Should there be implementation where to keep track of vehicles that
     are left for more than certain time/days?
-
+--------------------------------------------------
 6. One question which i havn't figured out yet on how user data and vehicle
     data is in handshake.
     Ok, i get some idea, we will be using the user info, upon typing the
@@ -19,3 +19,9 @@ Questions:
    if so, we can manage count in each floor, that would be easy
    if not, then how can manage the count in each floor so we allocate vehicle in
    specific floor?
+-------------------------------------------------
+8. I haven't talked yet about the uniquiness of the record
+9. Phone number is primary key in users and Vehicle number is the primary key the vehicle
+10. One more thing i have to ask, are we automating the front desk using cameare to get the number?
+    making it autonomouse. if so how will be collecting user details as we require it for furure use.
+    Or is this overkill for now.
