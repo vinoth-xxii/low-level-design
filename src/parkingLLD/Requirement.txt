@@ -25,3 +25,75 @@ Questions:
 10. One more thing i have to ask, are we automating the front desk using cameare to get the number?
     making it autonomouse. if so how will be collecting user details as we require it for furure use.
     Or is this overkill for now.
+
+
+Clarified requirements
+1. the building has multiple floors
+2. each floor has multiple parking slots
+3. a slot supporsts specific vehicle types
+4. vehicle types : bike, car, truck
+5. System should allocate the nearest available slot for a vehiclae
+6. system should mark slot occupied on occupied on entry and free 
+    on exit
+7. System should generate a parkking ticket with entry time.
+8. System should calculate parking fee on exit based on vehicale type and 
+duration.
+9. System should show available slot counts by floor and 
+    vehicle type
+10. optional future features:
+    1. customer profile management
+    2. overstayed vehicle alerts
+    3. camera-based number plate detection
+
+Entities:
+1. floors
+2. building
+3. vehicles
+4. Each building will have system right, do we need seperaete class?
+
+
+Building:
+    Name,
+    Address,
+    Contact,
+    List<Floors>
+    SlotAllocation allocator; //we can all update system when require
+
+    addFloor();
+    removeFloor();
+    getAddressInfo();
+    addAllocator();
+    removeAllocator();
+
+SlotAllocation:
+
+    addVehicle();
+    removeVehicle();
+    findVehicle();
+
+Vehicle:
+    vehicle_number
+    entry_data
+    vehicle_type
+    cost
+
+Slot:
+    slot_id;
+    slot_type;
+    slot_capacity;
+    slot_status;
+
+Floor:
+    Total_capacity; //Total_parkable_capacity can't be more than total_capacity
+    Total_parkable_capacity; //this is modified based on slots added
+    List<Slot>;
+    
+    getTotalCapacity()
+    getParkableCapacity()
+    getSlotsOccupied()
+    getAvailableSlots()
+    addSlot() //i can use vehicle interface then pass either bike or car
+    removeSlot()
+
+
+
