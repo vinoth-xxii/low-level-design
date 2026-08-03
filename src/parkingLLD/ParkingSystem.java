@@ -32,8 +32,8 @@ class Building {
         floorsList.add(floor);
     }
 
-    public void parkVehicle(){
-        allocator.addVehicle(this);
+    public void parkVehicle(Vehicle vehicle){
+        allocator.addVehicle(this, vehicle);
     }
 
 }
@@ -43,8 +43,6 @@ enum VehicleType {
 }
 
 //HashMap<VehicleType, Integer> vehicleArea = new HashMap<>();
-
-
 
 class Floors {
     private int floor_level;
@@ -62,7 +60,7 @@ class Floors {
     public void addSlots(VehicleType type, int count, int area){
         int incoming_capacity = area * count;
         if(incoming_capacity > total_capacity){
-            throw error;
+            throw new RuntimeException("Not much space present, try reducing count");
         }
         else{
             for(int i = 0; i < count; i++){
@@ -73,12 +71,28 @@ class Floors {
         }
     }
 
-    public void occupyCapacity(){
-
+    public void occupyCapacity(VehicleType type){
+        if(type == VehicleType.BIKE){
+            total_parkable_capacity -= 2;
+        }
+        else if(type == VehicleType.CAR){
+            total_parkable_capacity -= 4;
+        }
+        else{
+            total_parkable_capacity -= 10;
+        }
     }
 
-    public void releaseCapacity(){
-
+    public void releaseCapacity(VehicleType type){
+        if(type == VehicleType.BIKE){
+            total_parkable_capacity += 2;
+        }
+        else if(type == VehicleType.CAR){
+            total_parkable_capacity += 4;
+        }
+        else{
+            total_parkable_capacity += 10;
+        }
     }
 }
 
@@ -131,16 +145,20 @@ class Vehicle {
     public String getVehicle_number() {
         return vehicle_number;
     }
+
+    public VehicleType getVehicleType() {
+        return vehicleType;
+    }
 }
 
 class SlotAllocationSystem {
 
-    public Slots addVehicle(Building building){
+    public Slots addVehicle(Building building, Vehicle vehicle){
         Slots result = null;
         for(Floors floor : building.getFloorsList()){
             for(Slots slot : floor.slotsList){
                 if(slot.getStatus()){
-                    floor.occupyCapacity();
+                    floor.occupyCapacity(vehicle.getVehicleType());
                     result = slot;
                     return result;
                 }
@@ -185,6 +203,8 @@ public class ParkingSystem {
         floor1.addSlots(VehicleType.OTHERS, 10, 10);
 
         //Adding vehicle in the parking should be creating ticket also right?
+        Vehicle bike1 = new Vehicle("CSD-FDS-09", VehicleType.BIKE);
+        towerIA.parkVehicle(bike1);
     }
 
 }
