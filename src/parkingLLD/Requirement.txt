@@ -84,6 +84,7 @@ Slot:
     slot_status;
 
 Floor:
+    Floor_level; //missed to add it
     Total_capacity; //Total_parkable_capacity can't be more than total_capacity
     Total_parkable_capacity; //this is modified based on slots added
     List<Slot>;
@@ -97,6 +98,8 @@ Floor:
 
 Ticket:
     ticket_id;
+    Vehicle_type;
+    Parked_time;
 
 
 

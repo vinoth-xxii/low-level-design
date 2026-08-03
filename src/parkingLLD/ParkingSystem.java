@@ -1,8 +1,11 @@
 package parkingLLD;
 
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+
+import java.time.LocalDateTime;
 
 class Building {
 
@@ -21,16 +24,62 @@ class Building {
 
     }
 
-
     public List<Floors> getFloorsList() {
         return floorsList;
     }
+
+    public void addFloor(Floors floor){
+        floorsList.add(floor);
+    }
+
+    public void parkVehicle(){
+        allocator.addVehicle(this);
+    }
+
 }
 
+enum VehicleType {
+    BIKE, CAR, OTHERS
+}
+
+//HashMap<VehicleType, Integer> vehicleArea = new HashMap<>();
+
+
+
 class Floors {
+    private int floor_level;
     private int total_capacity;
     private int total_parkable_capacity;
     public List<Slots> slotsList;
+
+    public Floors(int level, int capacity){
+        this.total_capacity = capacity;
+        this.floor_level = level;
+    }
+
+    //lets store the area of particular slot in dictionary
+    //can abstract or interface resolve this issue
+    public void addSlots(VehicleType type, int count, int area){
+        int incoming_capacity = area * count;
+        if(incoming_capacity > total_capacity){
+            throw error;
+        }
+        else{
+            for(int i = 0; i < count; i++){
+                slotsList.add(new Slots());
+            }
+            total_capacity-=incoming_capacity;
+            total_parkable_capacity += incoming_capacity;
+        }
+    }
+
+    public void occupyCapacity(){
+
+    }
+
+    public void releaseCapacity(){
+
+    }
 }
 
 class Slots {
@@ -60,19 +109,19 @@ class Slots {
 class Vehicle {
 
     private String vehicle_number;
-    private String entry_date;
-    private String vehicleType;
+    private LocalDateTime entry_time;
+    private VehicleType vehicleType;
     private float cost = 10;
 
-    public Vehicle(String number, String type){
+    public Vehicle(String number, VehicleType type){
         vehicle_number = number;
         vehicleType = type;
-        entry_date = time.now();
-        if(vehicleType == "bike"){
-            //no changes in the cost;
+        entry_time = LocalDateTime.now();
+        if(vehicleType == VehicleType.BIKE){
+           //pass
         }
-        else if(vehicleType == "car"){
-            cost*= 1.5;
+        else if(vehicleType == VehicleType.CAR){
+            cost*=1.5;
         }
         else{
             cost*=2;
@@ -86,13 +135,12 @@ class Vehicle {
 
 class SlotAllocationSystem {
 
-    private Building building;
-
-    public Slots addVehicle(){
+    public Slots addVehicle(Building building){
         Slots result = null;
         for(Floors floor : building.getFloorsList()){
             for(Slots slot : floor.slotsList){
                 if(slot.getStatus()){
+                    floor.occupyCapacity();
                     result = slot;
                     return result;
                 }
@@ -105,7 +153,7 @@ class SlotAllocationSystem {
         slot.setStatus(false);
     }
 
-    public Slots findVehicle(String vehicleNumber){
+    public Slots findVehicle(Building building, String vehicleNumber){
         Slots result = null;
         List<Floors> floorsList = building.getFloorsList();
         for(Floors floor : floorsList){
@@ -122,17 +170,21 @@ class SlotAllocationSystem {
 }
 
 public class ParkingSystem {
-    public static void run_initialise_system(){   //missed to note that, the function should be present inside the class
+
+    public static void main(String[] args){
         SlotAllocationSystem allocSystem = new SlotAllocationSystem();
         String name = "TEXH Tower";
         String address = "Online";
         String phoneNumber = "00000011110";
         Building towerIA = new Building(name, address, phoneNumber, allocSystem);
-    }
 
-    public static void main(String[] args){
-        run_initialise_system();
+        Floors floor1 = new Floors(1, 1200);
+        towerIA.addFloor(floor1);
+        floor1.addSlots(VehicleType.BIKE, 10, 2);
+        floor1.addSlots(VehicleType.CAR, 10, 4);
+        floor1.addSlots(VehicleType.OTHERS, 10, 10);
 
+        //Adding vehicle in the parking should be creating ticket also right?
     }
 
 }
