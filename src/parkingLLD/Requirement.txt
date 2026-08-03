@@ -95,5 +95,8 @@ Floor:
     addSlot() //i can use vehicle interface then pass either bike or car
     removeSlot()
 
+Ticket:
+    ticket_id;
+
 
 
