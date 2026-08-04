@@ -1,0 +1,39 @@
+Requirements -> Entities -> class Design -> Implementation -> Extensibility
+
+What type of question should i ask? let's break it into 3 categories
+1. Primary capabilities
+2. error handling
+3. scope boundries
+
+Primary capabilities:
+1. How many types of rooms services available? basic and premium?
+2. Does servies differ b/w these types? or just the quality of room?
+3. How many rooms can a user book?
+4. what about cancellation policy and refund?
+5. Are we designing it for single hotel or a chains of hotel?
+6. Are we designing it for single company or multiple company(they can show their listing)
+7. I believe i am going out of focus, the question says hotel management, and not hotel booking
+8. I know one part of hotel management is to add/remove/update rooms
+9. Should the system also include laundary, cleaning and other services?
+10. We have covered the room booking capabilities, lets cover the food part
+11. Do we need to give key manually or tap card?
+12. is cleaning servies running based of a schedulre?
+13. If food services being requested than we have to track them in there invoice
+14. Before checkout, should inspection happen and add extra things in the invoice?
+
+
+Requirements:
+1. System manages 3 types of rooms - Standard, Deluxe, and Suite (physical changes only)
+2. Users can book any no of room, but each booked for a specific date range.
+3. Include only booking, check-in, services, and checkout
+4. Single hotel with multiple floors and rooms
+6. We are designing the internal management system of one hotel
+7. Admin/Manger role who manages inventory. ADD, Under maintainance, remove Model that
+8. Let's say the system supports three service types
+   Room cleaning, laundary, Food order
+   Guest raise request and staff full fills it.
+   Keep the model generic enough to add more types later
+9. For key, that's a hardware/ops concern, not a software design.
+   Skip it. Focus on the check-in state, room goes from AVAILABLE to OCCUPIED
+10. Cleaning can be both, Model it as a ServiceReques with a Scheduled flag or a ServiceType
+11. Model the inspection before checkout - that's valid.
