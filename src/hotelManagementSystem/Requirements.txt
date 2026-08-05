@@ -5,6 +5,7 @@ What type of question should i ask? let's break it into 3 categories
 2. error handling
 3. scope boundries
 
+
 Primary capabilities:
 1. How many types of rooms services available? basic and premium?
 2. Does servies differ b/w these types? or just the quality of room?
@@ -20,6 +21,14 @@ Primary capabilities:
 12. is cleaning servies running based of a schedulre?
 13. If food services being requested than we have to track them in there invoice
 14. Before checkout, should inspection happen and add extra things in the invoice?
+15. Also another question? we will be providing services like clearning etc right?
+    do we assign it to a simply department so anyone can take or the system will assign it to a person?
+16. We the difference b/w reservation and booked? are they same?
+17. If a room is booked and user hasn't checked in yet than what will happen?
+18. If user had booked for particular days and another user is planning to book the same room
+    after the end of the particular days(which he doesn't know). What if the current user has 
+    plans to extend the no.of.days? what is the flow
+
 
 
 Requirements:
@@ -37,3 +46,9 @@ Requirements:
    Skip it. Focus on the check-in state, room goes from AVAILABLE to OCCUPIED
 10. Cleaning can be both, Model it as a ServiceReques with a Scheduled flag or a ServiceType
 11. Model the inspection before checkout - that's valid.
+
+Error handling:
+1. Concurrency/ Race Condition:
+   "What if two users try to book the same room at the same time?"
+
+
