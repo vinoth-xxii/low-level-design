@@ -52,3 +52,17 @@ Error handling:
    "What if two users try to book the same room at the same time?"
 
 
+Entities:
+1. User - Admin, Guest, Staff
+2. Hotel
+3. Room
+4. Departments - Cleaning, Laundry, Food Order
+
+
+Note while development:
+1. Each Departments, will have staff, may be store in a list or dictionary?
+2. When employee joins an organization, they will be given role. Based on it
+we can validate the role before adding them staff List.
+
+
+
