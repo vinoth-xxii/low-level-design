@@ -1,0 +1,144 @@
+List of Entities:
+1. Guest
+2. Admin
+3. Staff
+4. Hotel
+5. Rooms
+6. BookingServices
+7. HotelManagement
+8. Don't need floors object - we could simple manage it using dictionary
+9. InvoiceManagement
+10. Invoice
+11. BookingOrder
+12. ServiceOrder
+13. ServiceRequestManagement
+
+Room_status:
+    available, booked, occupied, undermaintainance
+
+Services:
+    cleaning, laundry, catering
+
+ServicesStatus:
+    open, inprogress, closed
+
+Room_type:
+    standard, delux, suite
+
+InvoiceStatus:
+    open, finalized, paid
+
+BookingStatus:
+    confirmed, checkedIn, checkedOut
+
+Hotel:
+    + hotelId : String
+    + name : String
+    + Map<Integer, List<Room>> floorRoomMap
+
+Person:
+    + name : String
+    + Address : String
+    + contact_number : String
+
+Guest : 
+    ~ extends Person Class
+
+Department:
+    + List<Staff> staffList;
+
+    + showInDisplay()
+    + updateServiceStatus;
+
+Cleaning:
+    ~ extends Department Class
+
+Laundry:
+    ~ extends Department Class
+
+Catering:
+    ~ extends Department Class
+
+Staff:
+    ~ extends Person Class
+
+Admin:
+    ~ extends Person Class
+
+HotelManagement :
+    + List<Admin> adminUsers
+
+    + addRoom(floor : int, room : Room) : void
+    + removeRoom(roomId)
+    + markUnderMaintenance(roomId)
+
+Room:
+    //if the floor is removed, all the associated room will also be deleted
+    + roomId : String
+    + name : String
+    + type : Room_type
+    + pricePerDay : double
+    + status : Room_status
+
+    + setStatus() : void
+    + getStatus() : void
+
+BookingServices:
+    + bookRoom(Guest, room, startDate, endDate)
+    + checkIn(bookingId)
+    + checkOut(bookingId)
+    + extendStay(bookingId)
+
+BookingOrder : 
+    + booking_id : String
+    + guest : Guest
+    + room : Room
+    + status : BookingStatus
+    + start_date : date
+    + end_date : date
+
+ServiceOrder : 
+    + serviceId : String
+    + type : Services
+    + room : Room
+    + status : ServicesStatus 
+    + serviceRequestedTime : LocalDateTime
+    + serviceCompletedTime : LocalDateTime
+
+ServiceRequestManagement :
+    + createServiceRequest(Room, Services) : ServiceOrder
+    + notifyDepartment(Room, Services)
+
+Invoice:
+    + invoice_id : String
+    + dateEntered : LocalDateTime
+    + exitDate : LocalDateTime
+    + status : InvoiceStatus
+    + costPerDay  : double
+    + serviceCharges : List<ServiceOrder>
+    + damageCharges : double
+    + tax : double
+    + totalSum  : double
+
+InvoiceManagement:
+    + addDamageCharge();
+    + finalizeInvoice();
+    + generateInvoice(BookingOrder) : Invoice
+    + getInvoice(invoiceId) : Invoice
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
