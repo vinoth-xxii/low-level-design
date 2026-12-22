@@ -77,24 +77,38 @@ class DispactchSystem{
 		}
 	}
 	
-	public ElevatorCar requestForElevator(){
+	public ElevatorCar requestForElevator(int requestorFloor, Direction direction){
 		
 	}
 	
-	public void reachDestination(){
+	public void reachDestination(ElevatorCar elevatorCar, int designatedFloor){
 		
 	}
 
 }
 
-class SchedulerSystem{
+Interface SchedulerSystem{
 	//it should be able to see the list of lift for checking there status.
 	//I should set the lift to it's designation. while typing, Queue dsa came to my mind.
 	//the lift or someEntity should have hold of queue. But who will hold?
 	//if we were to store the queues for all lifts in apart from lift itself, is it better?
 	//if storing the queue within the lift is better choice?
 	//if new request of 4nd floor and lift is in 0th floor, and the previes requests in queues are 5th and 6th, etc.
-	//would store the 4th in queue makes any sense? 
+	//would store the 4th in queue makes any sense?
+	
+	ElevatorCar requestForElevator(int requestorFloor, Direction direction);
+	
+	//should we have to add set in elevator, so if the floor is reach the lift will stop?
+	//if that's the case i could use while condition for moving the lift until the set is empty, i.e moved to idle
+	reachDestination(ElevatorCar elevatorCar, int designatedFloor); 
+}
+
+class FCFS implements SchedulerSystem{
+	
+}
+
+class Closest implements SchedulerSystem{
+	
 }
 
 class ElevatorSystem{
@@ -112,3 +126,10 @@ class ElevatorSystem{
 		dispatchSystem.reachDestination(elevatorCar, destinationFloor);
 	}
 }
+
+----------
+
+
+
+----------
+
