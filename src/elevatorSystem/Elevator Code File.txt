@@ -32,12 +32,15 @@ enum Direction{
 class ElevatorCar{
 	private final String elevatorCode;
 	private int currentFloor;
-	private ElevatorState elevatorState
+	private ElevatorState elevatorState;
+	private Direction direction;
+	private Set<Integer> floorsToStop;
 	
 	public ElevatorCar(String elevatorCode, int currentFloor, ElevatorState elevatorState){
 		this.elevatorCode = elevatorCode;
 		this.currentFloor = currentFloor;
 		this.elevatorState = elevatorState;
+		floorsToStop = new HashSet<>();
 	}
 	
 	public void updateFloor(int floor){
@@ -55,6 +58,11 @@ class ElevatorCar{
 	public String getElevatorCode(){
 		return elevatorCode;
 	}
+	
+	public String getDirection(){
+		return direction;
+	}
+	
 }
 
 class DispactchSystem{
@@ -77,12 +85,12 @@ class DispactchSystem{
 		}
 	}
 	
-	public ElevatorCar requestForElevator(int requestorFloor, Direction direction){
-		
+	public ElevatorCar requestForElevator(int requestorFloor, Direction direction, List<ElevatorCar> elevatorsList){
+		scheduler.requestForElevator(requestorFloor, direction, elevatorsList);
 	}
 	
 	public void reachDestination(ElevatorCar elevatorCar, int designatedFloor){
-		
+		scheduler.reachDestination(elevatorCar, designatedFloor);
 	}
 
 }
@@ -96,19 +104,29 @@ Interface SchedulerSystem{
 	//if new request of 4nd floor and lift is in 0th floor, and the previes requests in queues are 5th and 6th, etc.
 	//would store the 4th in queue makes any sense?
 	
-	ElevatorCar requestForElevator(int requestorFloor, Direction direction);
+	ElevatorCar requestForElevator(int requestorFloor, Direction direction, List<ElevatorCar> elevatorsList);
 	
 	//should we have to add set in elevator, so if the floor is reach the lift will stop?
 	//if that's the case i could use while condition for moving the lift until the set is empty, i.e moved to idle
+	//quick question, if we are using while loop for making the elevator to move, don't the program get stuck? what about other lift
+	//in the program?
 	reachDestination(ElevatorCar elevatorCar, int designatedFloor); 
-}
-
-class FCFS implements SchedulerSystem{
-	
 }
 
 class Closest implements SchedulerSystem{
 	
+	public ElevatorCar requestForElevator(int requestorFloor, Direction direction, List<ElevatorCar> elevatorsList){
+		ElevatorCar theElevatorCar = elevatorsList.getElementAt(0);
+		for(ElevatorCar elevator : elevatorsList){
+			if(elevator.getDirection == and gap is less){
+				theElevatorCar = elevator;
+			}
+		}
+	}
+
+	public void reachDestination(ElevatorCar elevatorCar, int designatedFloor){
+		elevatorCar.addInStops(designatedFloor);
+	}
 }
 
 class ElevatorSystem{
