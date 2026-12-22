@@ -24,6 +24,11 @@ enum ElevatorState{
 	IDLE
 }
 
+enum Direction{
+	UP,
+	DOWN
+}
+
 class ElevatorCar{
 	private final String elevatorCode;
 	private int currentFloor;
@@ -72,13 +77,24 @@ class DispactchSystem{
 		}
 	}
 	
+	public ElevatorCar requestForElevator(){
+		
+	}
+	
+	public void reachDestination(){
+		
+	}
 
 }
 
 class SchedulerSystem{
 	//it should be able to see the list of lift for checking there status.
 	//I should set the lift to it's designation. while typing, Queue dsa came to my mind.
-	//the lift or someEntity should have hold of queue. But who will hold? let it be lift for now.
+	//the lift or someEntity should have hold of queue. But who will hold?
+	//if we were to store the queues for all lifts in apart from lift itself, is it better?
+	//if storing the queue within the lift is better choice?
+	//if new request of 4nd floor and lift is in 0th floor, and the previes requests in queues are 5th and 6th, etc.
+	//would store the 4th in queue makes any sense? 
 }
 
 class ElevatorSystem{
@@ -88,11 +104,11 @@ class ElevatorSystem{
 		this.dispatchSystem = dispatchSystem;
 	}
 	
-	public requestFloorFromHallway(){
-		
+	public requestFloorFromHallway(int requestorFloor, Direction direction){
+		dispatchSystem.requestForElevator(requestorFloor, direction);
 	}
 	
-	public requestFloorFromElevatorCar(){
-		
+	public requestFloorFromElevatorCar(ElevatorCar elevatorCar, int designatedFloor){
+		dispatchSystem.reachDestination(elevatorCar, destinationFloor);
 	}
 }
