@@ -1,0 +1,98 @@
+the system manages multiple elevator cars, all of which serve the same set of floors.
+
+on each floor, there are "up" and "down" buttons what users press to call an elevator car before getting in.
+
+the up/down hallway buttons are shared across elevator cars, not dedicated to each car.
+
+each elevator car should display it's current floor and state (e.g., moving up, down, or idle).
+
+each elevator car has an internal control panel that includes buttons for every floor. Users inside the car press the button corresponding
+to hte floor they want to go to.
+
+if a user inside the elevator car presses a floor button in a direction opposide to the elevator's current movement, the request should be ignored.
+
+
+
+--------------
+who will be keep updating the floor attribute in the elevatorCar class? once the destination is set for the elevatorCar.
+while updating a particular life's floor, the system has to update the somehow update the floor attribute of other lift as well.
+
+-------------
+enum ElevatorState{
+	MOVING_UP,
+	MOVING_DOWN,
+	IDLE
+}
+
+class ElevatorCar{
+	private final String elevatorCode;
+	private int currentFloor;
+	private ElevatorState elevatorState
+	
+	public ElevatorCar(String elevatorCode, int currentFloor, ElevatorState elevatorState){
+		this.elevatorCode = elevatorCode;
+		this.currentFloor = currentFloor;
+		this.elevatorState = elevatorState;
+	}
+	
+	public void updateFloor(int floor){
+		currentFloor = floor;
+	}
+	
+	public int getCurrentFloor(){
+		return currentFloor;
+	}
+	
+	public void updateElevatorState(ElevatorState state){
+		elevatorState = state;
+	}
+	
+	public String getElevatorCode(){
+		return elevatorCode;
+	}
+}
+
+class DispactchSystem{
+	List<ElevatorCar> elevatorsList;
+	SchedulerSystem scheduler;
+	
+	public DispatchSystem(List<ElevatorCar> elevatorsList, SchedulerSystem scheduler){
+		this.elevatorsList = elevatorsList;
+		this.scheduler = scheduler;
+	}
+	
+	public void addElevatorCarInSystem(ElevatorCar elevatorCar){
+		elevatorsList.add(elevatorCar);
+	}
+	
+	public void removeElevatorCarFromSystem(String elevatorCode){
+		for(ElevatorCar car : elevatorsList){
+			if(elevatorCode.isEquals(car.getElevatorCode())){
+				elevatorsList.remove(car);
+		}
+	}
+	
+
+}
+
+class SchedulerSystem{
+	//it should be able to see the list of lift for checking there status.
+	//I should set the lift to it's designation. while typing, Queue dsa came to my mind.
+	//the lift or someEntity should have hold of queue. But who will hold? let it be lift for now.
+}
+
+class ElevatorSystem{
+	DispatchSystem dispatchSystem;
+	
+	public ElevatorSystem(DispatchSystem dispatchSystem){
+		this.dispatchSystem = dispatchSystem;
+	}
+	
+	public requestFloorFromHallway(){
+		
+	}
+	
+	public requestFloorFromElevatorCar(){
+		
+	}
+}
