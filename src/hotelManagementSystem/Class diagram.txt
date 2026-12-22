@@ -133,6 +133,10 @@ InvoiceManagement:
 
 
 
+Hotel is whole and room is a part - Composition
+HotelManagement is a whole and room is a part - aggregation(room is dependent on hotelmangent, but that doesn't mean when HotelManagement is destroyed, that doesn't mean room are destroyed)
+For each ServiceOrder, it will be pointing to room
+Each room can have multiple ServiceOrder
 
 
 

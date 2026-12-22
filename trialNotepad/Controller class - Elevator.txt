@@ -92,4 +92,21 @@ public abstract class Controller{
 
 -------------------------------------------------------------------------------
 
+1. for 1st condition, ideal canditate would be lift in  flr less than 5 and going up
+well, why do i beleive it, unnecessarily like this? 
+The reason because the person selected/wanted to go up
 
+So a lift which is designated going down and person isn't interseted, the lift wont't stop there
+2. for 1st condition, 2nd ideal candite would be
+ need to chose any lift which is closes, where the lift is stationary, top or the bottom
+	if the life has crossed and the lift's last stop is 3rd going down, can culate the distance() but if the lift is updated to even go down the controller should assign another lift.
+
+
+
+pseucode:
+	assignLift(int floor_number, String direction){
+		
+		condition 1: lift shouldn't have crossed the requested floor
+		
+		
+	}

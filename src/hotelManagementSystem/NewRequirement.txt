@@ -1,0 +1,142 @@
+================================================================================
+  HOTEL MANAGEMENT SYSTEM — LLD PREPARATION
+  Flow: Questions → Draft Requirements → Entities → Class Design → Implementation → Extensibility
+================================================================================
+
+
+================================================================================
+  STEP 1 — CLARIFYING QUESTIONS (3 Categories)
+================================================================================
+
+--------------------------------------------------------------------------------
+  CATEGORY 1: PRIMARY CAPABILITIES
+  "What MUST the system do?"
+--------------------------------------------------------------------------------
+
+  Q1.  How many types of rooms are available?
+       → Interviewer: Three types — Standard, Deluxe, Suite. Each has a different base price.
+
+  Q2.  Do services differ between room types, or just the quality of the room?
+       → Interviewer: Services are the same across all room types. Room type only affects price.
+
+  Q3.  How many rooms can a guest book?
+       → Interviewer: A guest can book multiple rooms in a single booking, each for a specific date range.
+
+  Q4.  Should the system include laundry, cleaning, and other services?
+       → Interviewer: Yes — Room Cleaning, Laundry, and Food Order. Keep the model generic
+         enough to add more service types later.
+
+  Q5.  Should food service charges be tracked in the invoice?
+       → Interviewer: Yes. All service requests with a cost must be reflected in the final invoice.
+
+  Q6.  Is cleaning running on a schedule or on-demand?
+       → Interviewer: Both. Model it as a ServiceRequest with a scheduled flag or a ServiceType.
+
+  Q7.  Should pre-checkout inspection be supported (to add damage charges)?
+       → Interviewer: Yes. A staff member can inspect the room before checkout and add charges
+         to the invoice before it is finalized.
+
+  Q8.  For services like cleaning — assigned to a department or a specific person?
+       → Interviewer: Assign to a department. Any available staff in that department can pick it up.
+
+  Q9.  Who manages room inventory — adding, updating, removing rooms?
+       → Interviewer: An Admin/Manager role handles inventory. A room can be added,
+         marked under maintenance, or removed.
+
+
+--------------------------------------------------------------------------------
+  CATEGORY 2: ERROR HANDLING
+  "What can go WRONG?"
+--------------------------------------------------------------------------------
+
+  Q10. What if two users try to book the same room at the same time?
+       → Interviewer: The system must handle this concurrency conflict. Only one booking
+         should succeed. The other should receive a conflict error.
+
+  Q11. What if a guest tries to check in to a room that is under maintenance?
+       → Interviewer: The system should reject the check-in. A room in UNDER_MAINTENANCE
+         state cannot be checked into.
+
+  Q12. What if a guest requests a service after they have already checked out?
+       → Interviewer: The system should reject the service request. Validate guest status
+         before allowing service creation.
+
+  Q13. What if a guest wants to extend their stay but another guest has booked
+       the same room starting the very next day?
+       → Interviewer: The extension should be rejected. The system must check for booking
+         conflicts before allowing an extension.
+
+  Q14. What if the invoice is already paid — can more charges still be added?
+       → Interviewer: No. A finalized/paid invoice cannot be modified. Validate invoice
+         status before adding charges.
+
+  Q15. What if a room is booked but the guest never checks in?
+       → Interviewer: The room stays in BOOKED state. It does not move to OCCUPIED
+         until the guest physically checks in at the front desk.
+
+
+--------------------------------------------------------------------------------
+  CATEGORY 3: SCOPE BOUNDARIES
+  "What are we NOT building?"
+--------------------------------------------------------------------------------
+
+  Q16. Are we designing for a single hotel or a chain?
+       → Interviewer: Single hotel with multiple floors and rooms. Not a chain.
+
+  Q17. Is this a marketplace where multiple companies list their hotels?
+       → Interviewer: No. This is the internal management system of one hotel only.
+         A marketplace (like MakeMyTrip) is a completely different problem.
+
+  Q18. What about cancellation policy and refunds?
+       → Interviewer: Out of scope. Focus on the happy path —
+         booking → check-in → services → checkout.
+
+  Q19. Do we need to handle key cards (physical or tap)?
+       → Interviewer: Out of scope. That is a hardware/ops concern.
+         Focus on the software state — room goes from AVAILABLE to OCCUPIED on check-in.
+
+  Q20. What is the difference between "reserved" and "booked"? Are they the same here?
+       → Interviewer: Treat them as the same. A booking is confirmed immediately.
+         No "hold for 15 minutes then auto-cancel" flow needed.
+
+
+================================================================================
+  STEP 2 — DRAFT REQUIREMENTS
+================================================================================
+
+  After your questions are answered, you convert the answers into firm statements.
+  Questions are exploratory. Requirements are decisions.
+
+  ✅ IN SCOPE — What the system WILL do:
+  -----------------------------------------------------------------------
+  1.  The system manages a single hotel with multiple floors and rooms.
+  2.  Rooms have three types: Standard, Deluxe, Suite (affects price, not services).
+  3.  An Admin/Manager can add rooms, mark rooms under maintenance, and remove rooms.
+  4.  A guest can book one or more rooms, each for a specific check-in/check-out date range.
+  5.  Room states follow this lifecycle:
+        AVAILABLE → BOOKED → OCCUPIED → AVAILABLE
+        AVAILABLE → UNDER_MAINTENANCE → AVAILABLE
+  6.  A guest checks in at the front desk, moving the room from BOOKED to OCCUPIED.
+  7.  Three service types are supported: Room Cleaning, Laundry, Food Order.
+  8.  Service requests are assigned to a department (not a specific staff member).
+  9.  Cleaning can be scheduled (daily) or on-demand by the guest.
+  10. All service charges (food, laundry) are tracked and added to the guest's invoice.
+  11. A staff member performs a room inspection before checkout and can add damage charges.
+  12. The invoice is finalized at checkout — no modifications allowed after payment.
+  13. Room extension is rejected if a conflicting booking already exists for that period.
+  14. Concurrent booking conflicts are handled — only one booking per room per date range.
+
+  ❌ OUT OF SCOPE — What the system will NOT do:
+  -----------------------------------------------------------------------
+  1.  No payment gateway integration or refund processing.
+  2.  No multi-hotel or hotel chain management.
+  3.  No marketplace / third-party hotel listing.
+  4.  No key card or physical access hardware integration.
+  5.  No staff scheduling, payroll, or shift management.
+  6.  No cancellation policy enforcement.
+
+
+================================================================================
+  NEXT STEP → ENTITIES
+  (Every noun in the requirements above is a candidate entity)
+================================================================================

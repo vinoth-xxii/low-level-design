@@ -1,0 +1,117 @@
+we are tasked to design a vending machine
+
+we store drinks and displays it to the user so user can select and buy the item
+the service person should add the item, the service person should place them in correctplace
+
+there will be around 4 to 5 racks in the vending machine.
+Each rack can consists of n no.of columns. Person should add 
+and assign the product correcly
+
+
+How do we allocate the items? is the rack seperated based on categories?
+or it's just randomly set by the person responsible?
+Are the racks predefied for each categores?
+
+Followup questions:
+
+I seached up google img and found different types of vending machines
+like coffe vending machine, grocies vending machine.
+
+Also i am not much aware of vending machine expect the one i am seeing in 
+my office. Where i select items and move to cart then procees to the payments
+it only accepts upi payments. So should i develope based on it or what?
+Which payment menthod should we use?
+
+
+Answers:
+1. each slot is independently configurable. Serve person assigns it.
+2. A slot can keep any type of items.
+
+Requirements:
+1. Machine has 4-5 racks; each rack has N slots
+2. Each slot can store one product type
+3. Service person can assign any product to any slots
+4. User selects payment methods at the time of checkout
+5. More than one user can use the vending machine at the same time
+
+
+Entities:
+1. VendingMachine
+2. Order
+3. product
+4. cart
+5. OrderService
+6. CartService - user should be able to edit here too (where else who they edit)
+7. PaymentProcessor
+
+8. Rack
+9. slot
+10. InventoryService
+11. Cart items
+12. PaymentProcessor  ← interface
+      ├─ UPIPaymentProcessor
+      └─ CashPaymentProcesso
+
+Enum:
+1. VendingMachineState
+
+
+
+VendingMachinie
+    - name : String
+    - Address : String
+    - Racks : Racks[]
+    - inventory : Inventory
+
+    + getInfo() : String
+    + setInfo() : void
+
+Slot
+    - slotId : int
+    - product : Product
+    - capacity : int
+    - quantity : int
+
+Product
+    - productId : int
+    - name : String
+    - description : String
+    - MRP : float
+    - Price : float
+
+Rack
+    - slots : Slot[]
+    - slotCapacity : int //i should be following DRY right?
+    - rackName : String
+
+CartItem
+    - product : Product
+    - quantity : int
+
+Cart
+    - cartItems : CartItem[];
+    - subTotal : float;
+
+CartServices:
+    + setQuantity(cartItem) : void //the quantity can't be negative
+    + removeItem(cartItem) : void
+
+InventoryService: //Seperation of concern
+    + addSlot() : void
+    + addRack() : void
+    + removeSlot() : void
+    + removeRack() : void
+    + assignProduct() : void
+
+Order:
+    - orderId : String
+    - dateTime : dateTime
+    - subtotal : float
+    - status : OrderStatus
+    - orderSummary : Cart
+    - paymentMode : PaymentMode
+
+    
+OrderServices: 
+    + makePayment() : void
+

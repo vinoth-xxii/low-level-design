@@ -1,0 +1,90 @@
+Clarified requirements
+1. the building has multiple floors
+2. each floor has multiple parking slots
+3. a slot supporsts specific vehicle types
+4. vehicle types : bike, car, truck
+5. System should allocate the nearest available slot for a vehiclae
+6. system should mark slot occupied on occupied on entry and free 
+    on exit
+7. System should generate a parkking ticket with entry time.
+8. System should calculate parking fee on exit based on vehicale type and 
+duration.
+9. System should show available slot counts by floor and 
+    vehicle type
+10. optional future features:
+    1. customer profile management
+    2. overstayed vehicle alerts
+    3. camera-based number plate detection
+
+
+Entities List:
+1. Building itself
+2. Floor can also be an entity
+3. slots
+4. Vehicle
+5. Ticket
+6. Invoice
+7. ParkingService
+
+
+Building -- Floor : where Building is a whole in Composition
+Floor -- slots : Composition , where floor is a whole
+slots -- Vehicle : Association
+Invoice -- Ticket : Invoice is a whole in Composition
+PrakingService -- Building : Building is a whole in Aggregation
+BuildingService -- use to manage building like adding floors, slots etc
+                -- currently wouldn't be implementing them.
+
+Enum SlotStatus : MAINTENANCE, OCCUPIED, FREE
+Enum SlotType : TwoWheeler, FourWheeler
+
+Building:
+    name : String
+    address : String
+    Floors : list<Floors>
+
+Floors:
+    name : String
+    Slots : list<Slots>
+
+Slots:
+    name : String
+    status : Slot_Ststus
+    type : slot_type
+    vehicle : Vehicle
+
+Vehicle:
+    plateNumber : String
+    vehicleType : Vehicle_Type 
+
+Ticker:
+    ticker_id : String
+    Entry_time: dateTime
+    vehicle: Vehicle
+
+BuildingServices:
+    addSlot();
+    removeSlot();
+    addFloor();
+    removeFloor();
+
+
+Invoice:
+    invoice_id : String
+    invoice_date : dateTime
+    entry_time : dateTime
+    exit_time : dateTime
+    total_days : int
+    total_sum : float
+
+InvoiceService:
+    getTicketDetails();
+    generateInvoice();
+
+ParkingService:
+    findTheSlot();
+    addVehicle();
+    releaseVehicle();   //this will contact BuildingServices or InvoiceService
+
+
+
