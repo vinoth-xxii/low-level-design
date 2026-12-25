@@ -1,0 +1,73 @@
+if red:
+	then green
+if yellow:
+	then red
+if green:
+	then yellow
+	then red(smell code duplicate, ok is it)
+	
+------
+writing my own if-else traffic signal code
+/*
+we need timer, and signal light
+*/
+
+enum Color{
+	RED,
+	YELLOW,
+	GREEN
+}
+
+class SignalStatus{
+	Color signalColor;
+	
+	public SignalStatus(Color color){
+		signalColor = color;
+	}
+	
+	public Color getState(){
+		return signalColor;
+	}
+	
+}
+
+class TrafficSignal{
+	private SignalStatus signal = null;
+	private int signalWaitTime = null;
+	
+	public TrafficSignal(int signalWaitTime){
+		if(signalWaitTime < 60){
+			this.signal = new SignalStatus(Color.RED);
+			this.signalWaitTime = signalWaitTime;
+		}
+	}
+	
+	public void start(){
+		while(true){
+			if(signal.getState() == Color.RED){
+				turnGreen();
+			}
+			if(signal.getState() == Color.GREEN){
+				turnYellow();
+			}
+			if(signal.getState() == Color.YELLOW){
+				turnRed();
+			}
+		}
+	}
+	
+	private void turnGreen(){
+		signal = new SignalStatus(Color.RED);
+		wait(signalWaitTime);
+	}
+	
+	private void turnYellow(){
+		signalColor = Color.YELLOW;
+		wait(5);
+	}
+	
+	private void turnRed(){
+		signalColor = Color.RED;
+		wait(signalWaitTime);
+	}
+}
