@@ -32,14 +32,14 @@ class SignalStatus{
 }
 
 class TrafficSignal{
-	private SignalStatus signal = null;
-	private int signalWaitTime = null;
+	private SignalStatus signal;
+	private int signalWaitTime;
 	
 	public TrafficSignal(int signalWaitTime){
-		if(signalWaitTime < 60){
-			this.signal = new SignalStatus(Color.RED);
-			this.signalWaitTime = signalWaitTime;
-		}
+		if(signalWaitTime < 10 || signalWaitTime > 60) throw new IllegalArgumentException("Value must be b/w 10secs to 60secs");
+		this.signal = new SignalStatus(Color.RED);
+		this.signalWaitTime = signalWaitTime;
+	
 	}
 	
 	public void start(){
@@ -47,10 +47,10 @@ class TrafficSignal{
 			if(signal.getState() == Color.RED){
 				turnGreen();
 			}
-			if(signal.getState() == Color.GREEN){
+			else if(signal.getState() == Color.GREEN){
 				turnYellow();
 			}
-			if(signal.getState() == Color.YELLOW){
+			else if(signal.getState() == Color.YELLOW){
 				turnRed();
 			}
 		}
@@ -58,16 +58,16 @@ class TrafficSignal{
 	
 	private void turnGreen(){
 		signal = new SignalStatus(Color.GREEN);
-		wait(signalWaitTime);
+		Thread.sleep(signalWaitTime * 1000L);
 	}
 	
 	private void turnYellow(){
 		signal = new SignalStatus(Color.YELLOW)
-		wait(5);
+		Thread.sleep(5 * 1000L);
 	}
 	
 	private void turnRed(){
 		signal = new SignalStatus(Color.RED)
-		wait(signalWaitTime);
+		Thread.sleep(signalWaitTime * 1000L);
 	}
 }
