@@ -57,17 +57,17 @@ class TrafficSignal{
 	}
 	
 	private void turnGreen(){
-		signal = new SignalStatus(Color.RED);
+		signal = new SignalStatus(Color.GREEN);
 		wait(signalWaitTime);
 	}
 	
 	private void turnYellow(){
-		signalColor = Color.YELLOW;
+		signal = new SignalStatus(Color.YELLOW)
 		wait(5);
 	}
 	
 	private void turnRed(){
-		signalColor = Color.RED;
+		signal = new SignalStatus(Color.RED)
 		wait(signalWaitTime);
 	}
 }
